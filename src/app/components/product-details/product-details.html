@@ -1,0 +1,94 @@
+@if (displayProduct(); as p) {
+  <div
+    class="modal"
+    tabindex="-1"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="isEditing() ? 'product-form-title' : 'product-name-' + p.id"
+  >
+    <article class="card product-detail-card">
+      <div class="card-body">
+        <img
+          appImageFallback
+          class="card-image"
+          [src]="p.image"
+          [alt]="p.name"
+        />
+
+        @if (isEditing() && isAdmin()) {
+          <app-product-form
+            [product]="p"
+            [error]="formError"
+            variant="modal"
+            (saved)="saveChanges($event)"
+            (cancelled)="cancelEditing()"
+          >
+            <button form-actions class="delete-button" type="button" (click)="deleteProduct()">
+              Supprimer
+            </button>
+          </app-product-form>
+        } @else {
+          <div class="student-update">
+            <h2 [id]="'product-name-' + p.id">{{ p.name }}</h2>
+            <h5>{{ p.price }} €/kg</h5>
+            <p class="product-description">{{ p.description }}</p>
+            <p class="product-quantity">Quantité disponible : {{ p.quantity }} kg</p>
+
+            @if (isAdmin()) {
+              <div class="management-actions">
+                <button class="save-button" type="button" (click)="startEditing()">Modifier</button>
+                <button class="delete-button" type="button" (click)="deleteProduct()">
+                  Supprimer
+                </button>
+              </div>
+            } @else if (isUser()) {
+              <form class="product-edit-form" (ngSubmit)="addToCart()">
+                <div class="form-group">
+                  <label [for]="'cart-quantity-' + p.id">Quantité à ajouter (kg)</label>
+                  <input
+                    [id]="'cart-quantity-' + p.id"
+                    class="form-control"
+                    type="number"
+                    min="0.1"
+                    step="0.1"
+                    [max]="p.quantity"
+                    [(ngModel)]="cartQuantity"
+                    name="cartQuantity"
+                    required
+                    [disabled]="isAddingToCart() || p.quantity <= 0"
+                  />
+                </div>
+                <p class="product-quantity">Stock disponible : {{ p.quantity }} kg</p>
+                <div class="management-actions">
+                  <button
+                    class="save-button"
+                    type="submit"
+                    [disabled]="isAddingToCart() || p.quantity <= 0"
+                  >
+                    {{ isAddingToCart() ? 'Ajout en cours...' : 'Ajouter au panier' }}
+                  </button>
+                </div>
+                @if (cartSuccessMessage) {
+                  <p role="status">{{ cartSuccessMessage }}</p>
+                }
+              </form>
+            }
+          </div>
+        }
+
+        @if (formError && !isEditing()) {
+          <p class="form-error" role="alert">{{ formError }}</p>
+        }
+
+        <footer class="modal-footer">
+          @if (!isAuthenticated()) {
+            <button type="button" class="login-button" (click)="goToLogin()">
+              Se connecter pour commander
+            </button>
+          }
+          <button type="button" class="close-button" (click)="closeDetails()">Fermer</button>
+        </footer>
+      </div>
+    </article>
+  </div>
+}

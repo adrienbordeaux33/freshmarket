@@ -1,0 +1,94 @@
+<div>
+  <h1>Nos produits disponibles</h1>
+
+  @if (isLoading()) {
+    <div class="loading-state" role="status" aria-live="polite">
+      <progress aria-label="Chargement des produits"></progress>
+      <p>Chargement des produits...</p>
+    </div>
+  } @else if (loadError()) {
+    <p class="empty-state load-error" role="alert">{{ loadError() }}</p>
+  } @else {
+    <div class="catalog-controls">
+      <label class="catalog-control" for="product-search">
+        <span>Rechercher un produit</span>
+        <input
+          id="product-search"
+          type="search"
+          name="searchKeyword"
+          placeholder="Nom, catégorie ou mot-clé"
+          [ngModel]="searchKeyword()"
+          (ngModelChange)="setSearchKeyword($event)"
+        />
+      </label>
+
+      <label class="catalog-control" for="price-sort">
+        <span>Trier par prix</span>
+        <select
+          id="price-sort"
+          name="priceSort"
+          [ngModel]="priceSort()"
+          (ngModelChange)="setPriceSort($event)"
+        >
+          <option value="none">Ordre par défaut</option>
+          <option value="ascending">Prix croissant</option>
+          <option value="descending">Prix décroissant</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="filters">
+      <button [class.active]="selectedCategory() === ''" (click)="setCategory('')">Tous</button>
+
+      @for (category of categories(); track category) {
+        <button [class.active]="selectedCategory() === category" (click)="setCategory(category)">
+          {{ categoryLabel(category) }}
+        </button>
+      }
+    </div>
+
+    <div class="products-grid">
+      @for (product of paginatedProducts(); track product.id) {
+        <article class="card">
+          <div class="card-body">
+            <img appImageFallback class="card-image" [src]="product.image" [alt]="product.name" />
+
+            <div class="student-update">
+              <h2>{{ product.name }}</h2>
+              <h5>{{ product.price }} €/kg</h5>
+              <button class="product-quantity" (click)="showDetails(product)">Voir détails</button>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty-state">Aucun produit trouvé.</p>
+      }
+    </div>
+
+    @if (totalPages() > 1) {
+      <nav class="pagination">
+        <button (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
+          Précédent
+        </button>
+
+        @for (page of pages(); track page) {
+          <button [class.active]="page === currentPage()" (click)="goToPage(page)">
+            {{ page }}
+          </button>
+        }
+
+        <button (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages()">
+          Suivant
+        </button>
+      </nav>
+    }
+  }
+
+  <app-product-details
+    [product]="selectedProduct()"
+    [startInEditMode]="editMode()"
+    (closed)="closeDetails()"
+    (saved)="handleProductSaved($event)"
+    (deleted)="handleProductDeleted($event)"
+  />
+</div>

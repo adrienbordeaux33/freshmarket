@@ -1,0 +1,122 @@
+@use '../../shared/shared-SCSS' as shared;
+
+:host {
+  display: block;
+  padding: 1.25rem 2rem;
+  @include shared.surface-colors;
+}
+
+:host > div {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 0.8rem 0.8rem;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(48, 73, 37, 0.09);
+
+  &::before {
+    @include shared.gradient-border;
+    @include shared.rotate-border;
+  }
+
+  &::after {
+    position: absolute;
+    z-index: -1;
+    inset: 3px;
+    border-radius: 17px;
+    content: '';
+    @include shared.flowing-gradient;
+  }
+}
+
+h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0.65rem 1.5rem;
+  border-radius: 15px;
+  color: #285b36;
+  background: rgba(255, 254, 250, 0.88);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+
+  &:hover {
+    box-shadow: 0 4px 10px rgba(48, 73, 37, 0.18);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(89, 143, 59, 0.4);
+    outline-offset: 3px;
+  }
+}
+
+.auth-button {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid #fffefa;
+  border-radius: 999px;
+  color: #fff;
+  background: #315d36;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: #3e742e;
+    box-shadow: 0 4px 10px rgba(48, 73, 37, 0.18);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(89, 143, 59, 0.4);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host > div::before,
+  :host > div::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  :host {
+    padding: 1rem;
+  }
+
+  :host > div {
+    gap: 0.5rem;
+    padding: 0.3rem 0.5rem;
+  }
+
+  h1 {
+    padding: 0.5rem;
+    font-size: clamp(1rem, 5vw, 1.5rem);
+  }
+
+  .auth-button {
+    padding: 0.55rem 0.65rem;
+    font-size: 0.75rem;
+  }
+}

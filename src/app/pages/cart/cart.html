@@ -1,0 +1,49 @@
+<main class="cart-page">
+  <h1>Mon panier</h1>
+
+  @if (isLoading()) {
+    <p class="cart-message">Chargement du panier...</p>
+  } @else if (errorMessage()) {
+    <p class="cart-message error-message" role="alert">{{ errorMessage() }}</p>
+  } @else if (lines().length === 0) {
+    <p class="cart-message">Votre panier est vide.</p>
+  } @else {
+    @if (removeErrorMessage()) {
+      <p class="cart-message error-message" role="alert">{{ removeErrorMessage() }}</p>
+    }
+    <div class="cart-lines">
+      @for (line of lines(); track line.item.productId) {
+        <article class="cart-line">
+          <img
+            appImageFallback
+            [src]="line.product?.image || '/allProductsImage.jpg'"
+            [alt]="line.product?.name || 'Produit indisponible'"
+          />
+          <div class="cart-line-details">
+            <h2>{{ line.product?.name || 'Produit indisponible' }}</h2>
+            <p>Quantité : {{ line.item.quantity }} kg</p>
+            @if (line.product) {
+              <p>Prix : {{ line.product.price | number: '1.2-2' }} €/kg</p>
+              <p class="line-total">
+                Sous-total :
+                {{ line.product.price * line.item.quantity | number: '1.2-2' }} €
+              </p>
+            }
+          </div>
+          <button
+            class="remove-button"
+            type="button"
+            (click)="removeItem(line.item.productId)"
+            [disabled]="removingProductId() !== null"
+          >
+            {{ isRemoving(line.item.productId) ? 'Retrait...' : 'Retirer' }}
+          </button>
+        </article>
+      }
+    </div>
+    <p class="cart-total">Total : {{ total() | number: '1.2-2' }} €</p>
+    <button class="pay-button" type="button">Payer mes achats</button>
+  }
+
+  <a class="continue-shopping" routerLink="/">Continuer mes achats</a>
+</main>

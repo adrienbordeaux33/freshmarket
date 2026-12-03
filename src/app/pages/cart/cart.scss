@@ -1,0 +1,138 @@
+@use '../../shared/shared-SCSS' as shared;
+
+:host {
+  @include shared.page-surface;
+}
+
+.cart-page {
+  width: min(100%, 900px);
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 2rem;
+  color: #285b36;
+  text-align: center;
+}
+
+.cart-lines {
+  display: grid;
+  gap: 1rem;
+}
+
+.cart-line {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: #fffefa;
+  box-shadow: 0 5px 18px rgba(48, 73, 37, 0.09);
+
+  img {
+    width: 96px;
+    height: 96px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+}
+
+.cart-line-details {
+  h2,
+  p {
+    margin: 0 0 0.35rem;
+  }
+
+  h2 {
+    color: #285b36;
+    font-size: 1.1rem;
+  }
+}
+
+.line-total,
+.cart-total {
+  font-weight: 800;
+}
+
+.remove-button {
+  margin-left: auto;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #a74435;
+  border-radius: 999px;
+  color: #fff;
+  background: #a74435;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.cart-total {
+  margin: 1.5rem 0;
+  color: #285b36;
+  font-size: 1.2rem;
+  text-align: right;
+}
+
+.pay-button {
+  display: block;
+  margin: 0 0 1.5rem auto;
+  padding: 0.7rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: #315d36;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+
+  &:hover {
+    background: #3e742e;
+  }
+}
+
+.cart-message {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: #fffefa;
+  text-align: center;
+}
+
+.error-message {
+  color: #8c3424;
+  background: #fff1ec;
+}
+
+.continue-shopping {
+  display: inline-block;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  color: #fff;
+  background: #315d36;
+  font-weight: 800;
+  text-decoration: none;
+
+  &:hover {
+    background: #3e742e;
+  }
+}
+
+@media (max-width: 600px) {
+  :host {
+    padding: 1.25rem 1rem;
+  }
+
+  .cart-line {
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+    img {
+      width: 72px;
+      height: 72px;
+    }
+  }
+}

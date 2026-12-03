@@ -1,0 +1,134 @@
+@use '../../shared/shared-SCSS' as shared;
+
+:host {
+  display: block;
+}
+
+.product-form-page:not(.modal-page) {
+  @include shared.page-surface(calc(100vh - 8rem));
+
+  display: grid;
+  place-items: center;
+}
+
+.product-form-card:not(.modal-card) {
+  width: min(100%, 560px);
+  border-radius: 20px;
+  background: #fffefa;
+  box-shadow: 0 5px 18px rgba(48, 73, 37, 0.09);
+}
+
+.product-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 2rem 2rem;
+
+  h2 {
+    margin: 0;
+    color: #285b36;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 800;
+    text-align: center;
+  }
+}
+
+.modal-form {
+  padding: 1.25rem;
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}
+
+@include shared.form-fields;
+
+.form-error {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #e8b6a8;
+  border-radius: 12px;
+  color: #8c3424;
+  background: #fff1ec;
+}
+
+.management-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.management-actions button {
+  padding: 0.75rem 1rem;
+  border: 1px solid #4f8d3a;
+  border-radius: 999px;
+  color: #fff;
+  background: #4f8d3a;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: #3e742e;
+    box-shadow: 0 4px 10px rgba(48, 73, 37, 0.18);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(89, 143, 59, 0.4);
+    outline-offset: 3px;
+  }
+}
+
+.product-form:not(.modal-form) .management-actions button {
+  width: 100%;
+}
+
+.management-actions .cancel-button {
+  border-color: #b6c99f;
+  color: #315d36;
+  background: #fffefa;
+
+  &:hover {
+    background: #e8f0d7;
+  }
+}
+
+:host ::ng-deep .management-actions .delete-button {
+  padding: 0.75rem 1rem;
+  border-color: #a74435;
+  border-radius: 999px;
+  background: #a74435;
+  font: inherit;
+  font-weight: 800;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: #873426;
+    box-shadow: 0 4px 10px rgba(48, 73, 37, 0.18);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(89, 143, 59, 0.4);
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-form-page:not(.modal-page) {
+    min-height: calc(100vh - 6rem);
+    padding: 1rem;
+  }
+
+  .product-form {
+    padding: 1rem 1.25rem 1.5rem;
+  }
+
+  .modal-form {
+    padding: 1.25rem;
+  }
+}

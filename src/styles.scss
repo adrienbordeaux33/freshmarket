@@ -1,0 +1,45 @@
+/* You can add global styles to this file, and also import other style files */
+
+.catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto 1.5rem;
+}
+
+.catalog-control {
+  display: grid;
+  gap: 0.4rem;
+  color: #315d36;
+  font-weight: 700;
+}
+
+.catalog-control input,
+.catalog-control select {
+  min-width: 250px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #b6c99f;
+  border-radius: 12px;
+  color: #263b2b;
+  background: #fffefa;
+  font: inherit;
+}
+
+.catalog-control input:focus,
+.catalog-control select:focus {
+  border-color: #4f8d3a;
+  outline: 3px solid rgba(89, 143, 59, 0.2);
+}
+
+@media (max-width: 600px) {
+  .catalog-controls,
+  .catalog-control,
+  .catalog-control input,
+  .catalog-control select {
+    width: 100%;
+    min-width: 0;
+  }
+}

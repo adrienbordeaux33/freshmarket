@@ -1,0 +1,230 @@
+@mixin surface-colors {
+  color: #263b2b;
+  background: radial-gradient(circle at 10% 5%, #e8f0d7 0, transparent 28rem), #f7f8ef;
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+}
+
+@mixin page-surface($min-height: calc(100vh - 8rem)) {
+  display: block;
+  min-height: $min-height;
+  padding: 2rem;
+  @include surface-colors();
+}
+
+@mixin form-fields($group-gap: 0.5rem, $control-padding: 0.75rem 0.9rem, $group-margin-bottom: 0) {
+  .form-group {
+    display: grid;
+    gap: $group-gap;
+
+    @if $group-margin-bottom != 0 {
+      margin-bottom: $group-margin-bottom;
+    }
+
+    label {
+      color: #315d36;
+      font-weight: 700;
+    }
+  }
+
+  .form-control {
+    width: 100%;
+    box-sizing: border-box;
+    padding: $control-padding;
+    border: 1px solid #b6c99f;
+    border-radius: 12px;
+    color: #263b2b;
+    background: #fff;
+    font: inherit;
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+
+    &:focus {
+      border-color: #4f8d3a;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(79, 141, 58, 0.18);
+    }
+  }
+
+  select.form-control {
+    cursor: pointer;
+  }
+
+  textarea.form-control {
+    min-height: 5rem;
+    resize: vertical;
+  }
+}
+
+@mixin gradient-border {
+  position: absolute;
+  z-index: -1;
+  inset: -50%;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, #4f8d3a, #b7d96b, #f2c14e, #e58b36, #4f8d3a);
+
+  content: '';
+}
+
+@mixin rotate-border {
+  animation: rotate-product-border 2s linear infinite;
+}
+
+@mixin rotating-border-keyframes {
+  @keyframes rotate-product-border {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@mixin flowing-gradient {
+  background: linear-gradient(
+    180deg,
+    #4f8d3a,
+    #b7d96b,
+    #f2c14e,
+    #e58b36,
+    #f2c14e,
+    #b7d96b,
+    #4f8d3a
+  );
+  background-size: 300% 300%;
+  animation: flow-product-gradient 20s linear infinite;
+}
+
+@mixin flowing-gradient-keyframes {
+  @keyframes flow-product-gradient {
+    from {
+      background-position: 0% 0%;
+    }
+
+    to {
+      background-position: 0% 150%;
+    }
+  }
+}
+
+@mixin styles {
+  .card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 3px;
+    border: 0;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(48, 73, 37, 0.09);
+    transition:
+      transform 220ms ease,
+      box-shadow 220ms ease;
+
+    &::before {
+      @include gradient-border;
+
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+
+    &::after {
+      position: absolute;
+      z-index: -1;
+      inset: 3px;
+      border-radius: 17px;
+      background: #fffefa;
+      content: '';
+    }
+
+    &:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 14px 28px rgba(48, 73, 37, 0.16);
+
+      &::before {
+        opacity: 1;
+        @include rotate-border;
+      }
+    }
+
+    &:focus-within {
+      outline: 3px solid rgba(89, 143, 59, 0.35);
+      outline-offset: 4px;
+    }
+  }
+
+  @include rotating-border-keyframes;
+
+  .card-body {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: 17px;
+    background: #fffefa;
+  }
+
+  .card-image {
+    display: block;
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    background: #edf2e4;
+  }
+
+  .student-update {
+    display: flex;
+    min-height: 105px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 1rem;
+
+    h2 {
+      margin: 0;
+      color: #315d36;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    h5 {
+      margin: 0;
+      color: #b66b24;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+  }
+
+  .product-description {
+    margin: 0;
+    color: #61745b;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  .product-quantity {
+    margin: 0;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    color: #315d36;
+    background: #e8f0d7;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .card-image {
+      height: 135px;
+    }
+  }
+}

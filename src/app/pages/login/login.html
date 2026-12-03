@@ -1,0 +1,118 @@
+<main class="login-page">
+  <section class="login-card" aria-labelledby="login-title">
+    <div class="login-content">
+      @if (showRegistrationForm) {
+        <h2 id="login-title">Créer un compte</h2>
+        <form (ngSubmit)="createAccount()">
+          <div class="form-group">
+            <label for="registration-firstname">Prénom</label>
+            <input
+              id="registration-firstname"
+              type="text"
+              class="form-control"
+              [(ngModel)]="registrationFirstname"
+              name="registrationFirstname"
+              autocomplete="given-name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="registration-lastname">Nom</label>
+            <input
+              id="registration-lastname"
+              type="text"
+              class="form-control"
+              [(ngModel)]="registrationLastname"
+              name="registrationLastname"
+              autocomplete="family-name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="registration-email">Email</label>
+            <input
+              id="registration-email"
+              type="email"
+              class="form-control"
+              [(ngModel)]="registrationEmail"
+              name="registrationEmail"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="registration-password">Mot de passe</label>
+            <input
+              id="registration-password"
+              type="password"
+              class="form-control"
+              [(ngModel)]="registrationPassword"
+              name="registrationPassword"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="registration-password-confirmation">Confirmer le mot de passe</label>
+            <input
+              id="registration-password-confirmation"
+              type="password"
+              class="form-control"
+              [(ngModel)]="registrationPasswordConfirmation"
+              name="registrationPasswordConfirmation"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+          @if (errorMessage) {
+            <div class="error-message" role="alert">
+              {{ errorMessage }}
+            </div>
+          }
+          <button type="submit" class="submit-button">Créer mon compte</button>
+          <button type="button" class="secondary-button" (click)="returnToLogin()">
+            Retour à la connexion
+          </button>
+        </form>
+      } @else {
+        <h2 id="login-title">Connexion</h2>
+        <form (ngSubmit)="login()">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              class="form-control"
+              [(ngModel)]="email"
+              name="email"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input
+              id="password"
+              type="password"
+              class="form-control"
+              [(ngModel)]="password"
+              name="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          @if (errorMessage) {
+            <div class="error-message" role="alert">
+              {{ errorMessage }}
+            </div>
+          }
+          <button type="submit" class="submit-button">Se connecter</button>
+          <button type="button" class="secondary-button">Réinitialiser mon mot de passe</button>
+          <button type="button" class="secondary-button" (click)="openRegistrationForm()">
+            Créer un compte
+          </button>
+        </form>
+      }
+    </div>
+  </section>
+</main>

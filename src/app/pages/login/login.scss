@@ -1,0 +1,144 @@
+@use '../../shared/shared-SCSS' as shared;
+
+@include shared.rotating-border-keyframes;
+
+:host {
+  @include shared.page-surface;
+}
+
+.login-page {
+  display: grid;
+  min-height: inherit;
+  place-items: center;
+}
+
+.login-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 440px);
+  padding: 3px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(48, 73, 37, 0.09);
+
+  &::before {
+    @include shared.gradient-border;
+
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  &::after {
+    position: absolute;
+    z-index: -1;
+    inset: 3px;
+    border-radius: 17px;
+    background: #fffefa;
+    content: '';
+  }
+
+  &:hover,
+  &:focus-within {
+    &::before {
+      opacity: 1;
+      @include shared.rotate-border;
+    }
+  }
+}
+
+.login-content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+}
+
+h2 {
+  margin: 0 0 1.5rem;
+  color: #285b36;
+  font-size: 1.7rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+@include shared.form-fields($group-margin-bottom: 1.1rem);
+
+.error-message {
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #e8b6a8;
+  border-radius: 12px;
+  color: #8c3424;
+  background: #fff1ec;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #4f8d3a;
+  border-radius: 999px;
+  color: #fff;
+  background: #4f8d3a;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: #3e742e;
+    box-shadow: 0 4px 10px rgba(48, 73, 37, 0.18);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(89, 143, 59, 0.4);
+    outline-offset: 3px;
+  }
+}
+
+.secondary-button {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid #b6c99f;
+  border-radius: 999px;
+  color: #315d36;
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+
+  &:hover {
+    background: #f1f5e9;
+    box-shadow: 0 4px 10px rgba(48, 73, 37, 0.12);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(89, 143, 59, 0.4);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card::before {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  :host {
+    min-height: calc(100vh - 6rem);
+    padding: 1rem;
+  }
+
+  .login-content {
+    padding: 1.5rem;
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "products": [
+    {
+      "name": "Pomme",
+      "category": "fruit",
+      "price": 2.5,
+      "description": "Pomme croquante et juteuse, idéale à déguster fraîche ou en dessert.",
+      "quantity": 46,
+      "image": "/1-pomme.jpg",
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "name": "Banane",
+      "category": "fruit",
+      "price": 1.8,
+      "description": "Banane douce et mûre, riche en saveur et pratique à emporter.",
+      "quantity": 38,
+      "image": "/2-banane.jpg"
+    },
+    {
+      "id": "3",
+      "name": "Orange",
+      "category": "fruit",
+      "price": 2.2,
+      "description": "Orange fraîche et parfumée, délicieuse à croquer ou à presser.",
+      "quantity": 32,
+      "image": "/3-orange.jpg"
+    },
+    {
+      "id": "4",
+      "name": "Fraise",
+      "category": "fruit",
+      "price": 6.9,
+      "description": "Fraise rouge et sucrée, parfaite nature ou dans vos desserts.",
+      "quantity": 18,
+      "image": "/4-fraise.jpg"
+    },
+    {
+      "id": "5",
+      "name": "Poire",
+      "category": "fruit",
+      "price": 2.8,
+      "description": "Poire fondante et délicatement sucrée, à savourer fraîche.",
+      "quantity": 27,
+      "image": "/5-poire.jpg"
+    },
+    {
+      "id": "6",
+      "name": "Raisin",
+      "category": "fruit",
+      "price": 4.5,
+      "description": "Grappes de raisin juteuses, idéales pour une pause fruitée.",
+      "quantity": 21,
+      "image": "/6-raisin.jpg"
+    },
+    {
+      "id": "7",
+      "name": "Kiwi",
+      "category": "fruit",
+      "price": 3.9,
+      "description": "Kiwi acidulé à la chair tendre, riche en fraîcheur.",
+      "quantity": 24,
+      "image": "/7-kiwi.jpg"
+    },
+    {
+      "id": "8",
+      "name": "Mangue",
+      "category": "fruit",
+      "price": 5.5,
+      "description": "Mangue parfumée à la chair généreuse et sucrée.",
+      "quantity": 16,
+      "image": "/8-mangue.jpg"
+    },
+    {
+      "id": "9",
+      "name": "Ananas",
+      "category": "fruit",
+      "price": 2.9,
+      "description": "Ananas exotique, juteux et légèrement acidulé.",
+      "quantity": 19,
+      "image": "/9-ananas.jpg"
+    },
+    {
+      "id": "10",
+      "name": "Citron",
+      "category": "fruit",
+      "price": 2.6,
+      "description": "Citron frais et acidulé pour relever vos boissons et recettes.",
+      "quantity": 30,
+      "image": "/10-citron.jpg"
+    },
+    {
+      "id": "11",
+      "name": "Pêche",
+      "category": "fruit",
+      "price": 3.8,
+      "description": "Pêche tendre et parfumée, à déguster fraîche ou cuisinée.",
+      "quantity": 22,
+      "image": "/11-peche.jpg"
+    },
+    {
+      "id": "12",
+      "name": "Cerise",
+      "category": "fruit",
+      "price": 8.9,
+      "description": "Cerises charnues et sucrées, savoureuses en collation ou en dessert.",
+      "quantity": 12,
+      "image": "/12-cerise.jpg"
+    },
+    {
+      "id": "13",
+      "name": "Carotte",
+      "category": "legume",
+      "price": 1.6,
+      "description": "Carotte croquante et colorée, à déguster crue ou cuite.",
+      "quantity": 40,
+      "image": "/13-carotte.jpg"
+    },
+    {
+      "id": "14",
+      "name": "Tomate",
+      "category": "legume",
+      "price": 2.9,
+      "description": "Tomate juteuse et savoureuse pour salades et plats cuisinés.",
+      "quantity": 35,
+      "image": "/14-tomate.jpg"
+    },
+    {
+      "id": "15",
+      "name": "Courgette",
+      "category": "legume",
+      "price": 2.2,
+      "description": "Courgette fraîche à la texture tendre, polyvalente en cuisine.",
+      "quantity": 29,
+      "image": "/15-courgette.jpg"
+    },
+    {
+      "id": "16",
+      "name": "Aubergine",
+      "category": "legume",
+      "price": 2.7,
+      "description": "Aubergine fondante, délicieuse grillée ou mijotée.",
+      "quantity": 20,
+      "image": "/16-aubergine.jpg"
+    },
+    {
+      "id": "17",
+      "name": "Pomme de terre",
+      "category": "legume",
+      "price": 1.4,
+      "description": "Pomme de terre polyvalente, adaptée aux purées, frites et gratins.",
+      "quantity": 50,
+      "image": "/17-pomme-de-terre.jpg"
+    },
+    {
+      "id": "18",
+      "name": "Oignon",
+      "category": "legume",
+      "price": 1.8,
+      "description": "Oignon aromatique pour donner du goût à vos préparations.",
+      "quantity": 34,
+      "image": "/18-oignon.jpg"
+    },
+    {
+      "id": "19",
+      "name": "Poivron",
+      "category": "legume",
+      "price": 3.5,
+      "description": "Poivron croquant et coloré, parfait cru ou cuisiné.",
+      "quantity": 23,
+      "image": "/19-poivron.jpg"
+    },
+    {
+      "id": "20",
+      "name": "Concombre",
+      "category": "legume",
+      "price": 1.9,
+      "description": "Concombre frais et désaltérant, idéal pour les salades.",
+      "quantity": 26,
+      "image": "/20-concombre.jpg"
+    },
+    {
+      "id": "21",
+      "name": "Brocoli",
+      "category": "legume",
+      "price": 2.8,
+      "description": "Brocoli aux bouquets tendres, savoureux à la vapeur ou sauté.",
+      "quantity": 17,
+      "image": "/21-brocoli.jpg"
+    },
+    {
+      "id": "22",
+      "name": "Chou-fleur",
+      "category": "legume",
+      "price": 2.5,
+      "description": "Chou-fleur doux et frais, à cuisiner en gratin ou en accompagnement.",
+      "quantity": 15,
+      "image": "/22-chou-fleur.jpg"
+    },
+    {
+      "id": "23",
+      "name": "Haricot vert",
+      "category": "legume",
+      "price": 4.2,
+      "description": "Haricots verts croquants, parfaits en accompagnement.",
+      "quantity": 14,
+      "image": "/23-haricot-vert.jpg"
+    },
+    {
+      "id": "24",
+      "name": "Épinard",
+      "category": "legume",
+      "price": 3.6,
+      "description": "Feuilles d'épinard fraîches, délicieuses crues ou légèrement cuites.",
+      "quantity": 13,
+      "image": "/24-epinard.jpg"
+    },
+    {
+      "id": "25",
+      "name": "Curcuma",
+      "category": "epice",
+      "price": 18,
+      "description": "Curcuma aux notes chaudes et terreuses pour colorer et parfumer vos plats.",
+      "quantity": 8,
+      "image": "/25-curcuma.jpg"
+    },
+    {
+      "id": "26",
+      "name": "Paprika",
+      "category": "epice",
+      "price": 16,
+      "description": "Paprika doux et parfumé, idéal pour assaisonner viandes et légumes.",
+      "quantity": 9,
+      "image": "/26-paprika.jpg"
+    },
+    {
+      "id": "27",
+      "name": "Cumin",
+      "category": "epice",
+      "price": 20,
+      "description": "Cumin aromatique aux notes chaudes, pour relever vos recettes.",
+      "quantity": 7,
+      "image": "/27-cumin.jpg"
+    },
+    {
+      "id": "28",
+      "name": "Cannelle",
+      "category": "epice",
+      "price": 24,
+      "description": "Cannelle douce et parfumée, adaptée aux desserts et boissons chaudes.",
+      "quantity": 6,
+      "image": "/28-cannelle.jpg"
+    },
+    {
+      "id": "29",
+      "name": "Gingembre moulu",
+      "category": "epice",
+      "price": 22,
+      "description": "Gingembre moulu aux notes fraîches et piquantes, pour plats et pâtisseries.",
+      "quantity": 7,
+      "image": "/29-gingembre-moulu.jpg"
+    },
+    {
+      "id": "30",
+      "name": "Poivre noir",
+      "category": "epice",
+      "price": 32,
+      "description": "Poivre noir au goût intense pour assaisonner vos plats au quotidien.",
+      "quantity": 5,
+      "image": "/30-poivre-noir.jpg"
+    },
+    {
+      "id": "31",
+      "name": "Coriandre moulue",
+      "category": "epice",
+      "price": 17,
+      "description": "Coriandre moulue aux arômes doux et citronnés, idéale en cuisine.",
+      "quantity": 8,
+      "image": "/31-coriandre-moulue.jpg"
+    },
+    {
+      "id": "32",
+      "name": "Piment de Cayenne",
+      "category": "epice",
+      "price": 26,
+      "description": "Piment de Cayenne relevé pour apporter une touche épicée à vos recettes.",
+      "quantity": 4,
+      "image": "/32-piment-de-cayenne.jpg"
+    },
+    {
+      "id": "33",
+      "name": "Muscade",
+      "category": "epice",
+      "price": 38,
+      "description": "Muscade au parfum chaud, parfaite pour sauces, purées et gratins.",
+      "quantity": 3,
+      "image": "/33-muscade.jpg"
+    },
+    {
+      "id": "34",
+      "name": "Cardamome",
+      "category": "epice",
+      "price": 75,
+      "description": "Cardamome intensément parfumée, appréciée dans les boissons et desserts.",
+      "quantity": 3,
+      "image": "/34-cardamome.jpg"
+    },
+    {
+      "id": "35",
+      "name": "Clou de girofle",
+      "category": "epice",
+      "price": 42,
+      "description": "Clou de girofle puissant et aromatique pour infusions et plats mijotés.",
+      "quantity": 4,
+      "image": "/35-clou-de-girofle.jpg"
+    },
+    {
+      "id": "36",
+      "name": "Safran",
+      "category": "epice",
+      "price": 12000,
+      "description": "Safran précieux aux arômes délicats, utilisé pour parfumer et colorer les plats.",
+      "quantity": 1,
+      "image": "/36-safran.jpg"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "firstname": "Admin",
+      "lastname": "Admin",
+      "email": "admin@admin.com",
+      "role": "admin",
+      "password": "1234AZER"
+    },
+    {
+      "id": "2",
+      "firstname": "User",
+      "lastname": "User",
+      "email": "user@user.com",
+      "role": "user",
+      "password": "1234AZER"
+    },
+    {
+      "firstname": "util",
+      "lastname": "util",
+      "email": "util@util.com",
+      "role": "user",
+      "password": "1234AZER",
+      "id": "uD21UwPqR5U"
+    }
+  ],
+  "carts": [
+    {
+      "userId": "2",
+      "items": [
+        {
+          "productId": "3",
+          "quantity": 1
+        }
+      ],
+      "id": "UKE3Rp9eQXg"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,0 +1,16 @@
+<div>
+  <h1 (click)="home()">FreshMarket</h1>
+  @if (authService.isAdmin()) {
+    <a class="auth-button" routerLink="/products/add">Ajouter un produit</a>
+  }
+  @if (authService.isUser()) {
+    <a class="auth-button" routerLink="/cart">Mon panier</a>
+  }
+  <div>
+    @if (authOk()) {
+      <a class="auth-button" (click)="logout()">Déconnexion</a>
+    } @else {
+      <a class="auth-button" routerLink="/login">Connexion / Inscription</a>
+    }
+  </div>
+</div>
