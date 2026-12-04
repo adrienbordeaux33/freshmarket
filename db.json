@@ -145,13 +145,13 @@
       "image": "/16-aubergine.jpg"
     },
     {
-      "id": "17",
       "name": "Pomme de terre",
       "category": "legume",
       "price": 1.4,
       "description": "Pomme de terre polyvalente, adaptée aux purées, frites et gratins.",
-      "quantity": 50,
-      "image": "/17-pomme-de-terre.jpg"
+      "quantity": 74,
+      "image": "/17-pomme-de-terre.jpg",
+      "id": "17"
     },
     {
       "id": "18",
@@ -323,15 +323,6 @@
       "description": "Safran précieux aux arômes délicats, utilisé pour parfumer et colorer les plats.",
       "quantity": 1,
       "image": "/36-safran.jpg"
-    },
-    {
-      "name": "zert",
-      "category": "fruit",
-      "price": 3,
-      "description": "DSRFGH",
-      "quantity": 2,
-      "image": "/allProductsImage.jpg",
-      "id": "KWlV5mflrao"
     }
   ],
   "users": [

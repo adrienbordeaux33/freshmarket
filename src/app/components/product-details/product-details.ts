@@ -181,7 +181,7 @@ export class ProductDetails implements OnInit, OnChanges {
         }
         this.isEditing.set(false);
         if (this.route.snapshot.data['adminEdit'] === true) {
-          this.router.navigate(['/products', savedProduct.id]);
+          this.router.navigate(['/products/manage']);
         }
         this.saved.emit(savedProduct);
       },
@@ -205,7 +205,7 @@ export class ProductDetails implements OnInit, OnChanges {
     this.productService.deleteProduct(product.id).subscribe({
       next: () => {
         this.deleted.emit(product.id);
-        this.closeDetails();
+        this.router.navigate(['/products/manage']);
       },
       error: () => {
         this.formError = 'La suppression du produit a échoué. Réessayez.';
