@@ -323,6 +323,15 @@
       "description": "Safran précieux aux arômes délicats, utilisé pour parfumer et colorer les plats.",
       "quantity": 1,
       "image": "/36-safran.jpg"
+    },
+    {
+      "name": "zert",
+      "category": "fruit",
+      "price": 3,
+      "description": "DSRFGH",
+      "quantity": 2,
+      "image": "/allProductsImage.jpg",
+      "id": "KWlV5mflrao"
     }
   ],
   "users": [
@@ -356,8 +365,8 @@
       "userId": "2",
       "items": [
         {
-          "productId": "3",
-          "quantity": 1
+          "productId": "1",
+          "quantity": 2
         }
       ],
       "id": "UKE3Rp9eQXg"

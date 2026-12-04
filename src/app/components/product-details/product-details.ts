@@ -16,7 +16,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ProductService } from '../../services/products';
 import { AuthService } from '../../services/auth';
 import { CartOperationError, CartService } from '../../services/cart';
-import { switchMap } from 'rxjs';
+import { map, switchMap } from 'rxjs';
 
 @Component({
   imports: [FormsModule, ProductForm],
@@ -38,6 +38,12 @@ export class ProductDetails implements OnInit, OnChanges {
   deleted = output<number | string>();
   private routeProduct = signal<Product | null>(null);
   displayProduct = computed(() => this.product() ?? this.routeProduct());
+  cartQuantityInCart = signal(0);
+  availableQuantity = computed(() =>
+    Math.max(0, (this.displayProduct()?.quantity ?? 0) - this.cartQuantityInCart()),
+  );
+  cartLoading = signal(false);
+  cartLoadError = signal('');
   isAdmin = this.authService.isAdmin;
   isUser = this.authService.isUser;
   isAuthenticated = this.authService.isAuthenticated;
@@ -54,6 +60,7 @@ export class ProductDetails implements OnInit, OnChanges {
       if (product) {
         this.isEditing.set(this.startInEditMode() && this.authService.isAdmin());
         this.cartQuantity = Math.min(1, product.quantity);
+        this.loadCartQuantity(product);
       }
       this.formError = '';
       this.cartSuccessMessage = '';
@@ -66,6 +73,8 @@ export class ProductDetails implements OnInit, OnChanges {
       this.productService.getProductById(id).subscribe({
         next: (product) => {
           this.routeProduct.set(product);
+          this.cartQuantity = Math.min(1, product.quantity);
+          this.loadCartQuantity(product);
           if (this.route.snapshot.data['adminEdit'] === true && this.authService.isAdmin()) {
             this.isEditing.set(true);
           }
@@ -104,11 +113,24 @@ export class ProductDetails implements OnInit, OnChanges {
       .getProductById(product.id)
       .pipe(
         switchMap((currentProduct) =>
-          this.cartService.addProduct(user.id, currentProduct, requestedQuantity),
+          this.cartService
+            .addProduct(user.id, currentProduct, requestedQuantity)
+            .pipe(map((cart) => ({ cart, currentProduct }))),
         ),
       )
       .subscribe({
-        next: () => {
+        next: ({ cart, currentProduct }) => {
+          if (String(this.displayProduct()?.id) === String(currentProduct.id)) {
+            const cartItem = cart.items.find(
+              (item) => String(item.productId) === String(currentProduct.id),
+            );
+            const quantityInCart = cartItem?.quantity ?? 0;
+            this.cartQuantityInCart.set(quantityInCart);
+            this.cartQuantity = Math.min(
+              requestedQuantity,
+              Math.max(0, currentProduct.quantity - quantityInCart),
+            );
+          }
           this.cartSuccessMessage = 'Produit ajouté au panier.';
           this.isAddingToCart.set(false);
         },
@@ -203,5 +225,42 @@ export class ProductDetails implements OnInit, OnChanges {
 
   goToLogin() {
     this.router.navigate(['/login']);
+  }
+
+  private loadCartQuantity(product: Product): void {
+    const user = this.authService.currentUser();
+    this.cartQuantityInCart.set(0);
+    this.cartLoadError.set('');
+
+    if (user?.role !== 'user') {
+      this.cartLoading.set(false);
+      return;
+    }
+
+    this.cartLoading.set(true);
+    this.cartService.getCartForUser(user.id).subscribe({
+      next: (cart) => {
+        if (String(this.displayProduct()?.id) !== String(product.id)) {
+          return;
+        }
+
+        const cartItem = cart?.items.find(
+          (item) => String(item.productId) === String(product.id),
+        );
+        const quantityInCart = cartItem?.quantity ?? 0;
+        this.cartQuantityInCart.set(quantityInCart);
+        this.cartQuantity = Math.min(
+          this.cartQuantity ?? 1,
+          Math.max(0, product.quantity - quantityInCart),
+        );
+        this.cartLoading.set(false);
+      },
+      error: () => {
+        if (String(this.displayProduct()?.id) === String(product.id)) {
+          this.cartLoadError.set('Impossible de vérifier la quantité déjà présente dans le panier.');
+          this.cartLoading.set(false);
+        }
+      },
+    });
   }
 }

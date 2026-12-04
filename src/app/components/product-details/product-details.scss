@@ -14,7 +14,12 @@
 }
 
 .product-detail-card {
-  width: min(100%, 560px);
+  width: min(100%, 500px);
+}
+
+.product-detail-card .card-image {
+  height: clamp(220px, 45vh, 480px);
+  object-fit: contain;
 }
 
 .product-edit-form {

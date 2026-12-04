@@ -1,7 +1,7 @@
 <div>
   <h1 (click)="home()">FreshMarket</h1>
   @if (authService.isAdmin()) {
-    <a class="auth-button" routerLink="/products/add">Ajouter un produit</a>
+    <a class="auth-button" routerLink="/products/manage">Gérer les produits</a>
   }
   @if (authService.isUser()) {
     <a class="auth-button" routerLink="/cart">Mon panier</a>

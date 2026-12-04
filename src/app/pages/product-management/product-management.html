@@ -1,0 +1,123 @@
+<main class="product-management-page">
+  <header class="page-header">
+    <h1>Gérer les produits</h1>
+    <button class="add-button" type="button" (click)="addProduct()">Ajouter un produit</button>
+  </header>
+
+  @if (isLoading()) {
+    <p class="page-message" role="status">Chargement des produits...</p>
+  } @else if (loadError()) {
+    <p class="page-message error-message" role="alert">{{ loadError() }}</p>
+  } @else {
+    @if (actionError()) {
+      <p class="page-message error-message" role="alert">{{ actionError() }}</p>
+    }
+
+    @if (products().length === 0) {
+      <p class="page-message">Aucun produit à gérer.</p>
+    } @else {
+      <div class="management-controls">
+        <label class="search-control" for="management-product-search">
+          <span>Rechercher un produit</span>
+          <input
+            id="management-product-search"
+            type="search"
+            name="searchKeyword"
+            placeholder="Nom, catégorie ou mot-clé"
+            [ngModel]="searchKeyword()"
+            (ngModelChange)="setSearchKeyword($event)"
+          />
+        </label>
+      </div>
+
+      <nav class="category-filters" aria-label="Filtrer par catégorie">
+        <button
+          type="button"
+          [class.active]="selectedCategory() === ''"
+          [attr.aria-pressed]="selectedCategory() === ''"
+          (click)="setCategory('')"
+        >
+          Tous
+        </button>
+        @for (category of categories(); track category) {
+          <button
+            type="button"
+            [class.active]="selectedCategory() === category"
+            [attr.aria-pressed]="selectedCategory() === category"
+            (click)="setCategory(category)"
+          >
+            {{ categoryLabel(category) }}
+          </button>
+        }
+      </nav>
+
+      @if (filteredProducts().length === 0) {
+        <p class="page-message">Aucun produit trouvé.</p>
+      } @else {
+        <section class="product-list" aria-label="Liste des produits">
+          @for (product of paginatedProducts(); track product.id) {
+            <article class="product-row">
+              <div class="product-info">
+                <h2>{{ product.name }}</h2>
+                <div class="product-meta">
+                  <span>Catégorie : {{ categoryLabel(product.category) }}</span>
+                  <span>Prix : {{ product.price }} €/kg</span>
+                  <span>Quantité : {{ product.quantity }} kg</span>
+                </div>
+              </div>
+              <div class="product-actions">
+                <button
+                  class="edit-button"
+                  type="button"
+                  (click)="editProduct(product)"
+                  [disabled]="deletingProductId() !== null"
+                >
+                  Modifier
+                </button>
+                <button
+                  class="delete-button"
+                  type="button"
+                  (click)="deleteProduct(product)"
+                  [disabled]="deletingProductId() !== null"
+                >
+                  {{ isDeleting(product) ? 'Suppression...' : 'Supprimer' }}
+                </button>
+              </div>
+            </article>
+          }
+        </section>
+
+        @if (totalPages() > 1) {
+          <nav class="pagination" aria-label="Pagination des produits">
+            <button
+              type="button"
+              (click)="goToPage(currentPage() - 1)"
+              [disabled]="currentPage() === 1"
+            >
+              Précédent
+            </button>
+
+            @for (page of pages(); track page) {
+              <button
+                type="button"
+                [class.active]="page === currentPage()"
+                [attr.aria-current]="page === currentPage() ? 'page' : null"
+                (click)="goToPage(page)"
+              >
+                {{ page }}
+              </button>
+            }
+
+            <button
+              type="button"
+              (click)="goToPage(currentPage() + 1)"
+              [disabled]="currentPage() === totalPages()"
+            >
+              Suivant
+            </button>
+          </nav>
+        }
+      }
+    }
+  }
+</main>

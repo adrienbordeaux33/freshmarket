@@ -8,12 +8,7 @@
   >
     <article class="card product-detail-card">
       <div class="card-body">
-        <img
-          appImageFallback
-          class="card-image"
-          [src]="p.image"
-          [alt]="p.name"
-        />
+        <img appImageFallback class="card-image" [src]="p.image" [alt]="p.name" />
 
         @if (isEditing() && isAdmin()) {
           <app-product-form
@@ -32,7 +27,9 @@
             <h2 [id]="'product-name-' + p.id">{{ p.name }}</h2>
             <h5>{{ p.price }} €/kg</h5>
             <p class="product-description">{{ p.description }}</p>
-            <p class="product-quantity">Quantité disponible : {{ p.quantity }} kg</p>
+            <p class="product-quantity">
+              Quantité disponible : {{ availableQuantity() }} kg
+            </p>
 
             @if (isAdmin()) {
               <div class="management-actions">
@@ -51,19 +48,28 @@
                     type="number"
                     min="0.1"
                     step="0.1"
-                    [max]="p.quantity"
+                    [max]="availableQuantity()"
                     [(ngModel)]="cartQuantity"
                     name="cartQuantity"
                     required
-                    [disabled]="isAddingToCart() || p.quantity <= 0"
+                    [disabled]="
+                      isAddingToCart() ||
+                      cartLoading() ||
+                      !!cartLoadError() ||
+                      availableQuantity() <= 0
+                    "
                   />
                 </div>
-                <p class="product-quantity">Stock disponible : {{ p.quantity }} kg</p>
                 <div class="management-actions">
                   <button
                     class="save-button"
                     type="submit"
-                    [disabled]="isAddingToCart() || p.quantity <= 0"
+                    [disabled]="
+                      isAddingToCart() ||
+                      cartLoading() ||
+                      !!cartLoadError() ||
+                      availableQuantity() <= 0
+                    "
                   >
                     {{ isAddingToCart() ? 'Ajout en cours...' : 'Ajouter au panier' }}
                   </button>
@@ -76,8 +82,8 @@
           </div>
         }
 
-        @if (formError && !isEditing()) {
-          <p class="form-error" role="alert">{{ formError }}</p>
+        @if ((formError || cartLoadError()) && !isEditing()) {
+          <p class="form-error" role="alert">{{ cartLoadError() || formError }}</p>
         }
 
         <footer class="modal-footer">
